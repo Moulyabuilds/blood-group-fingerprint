@@ -3,3 +3,4 @@
    *.h5
    dataset/
    dataset.zip
+   blood_resnet.keras
