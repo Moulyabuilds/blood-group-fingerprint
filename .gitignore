@@ -1,8 +1,15 @@
 venv/
 venv311/
-.vscode/
+.venv/
 __pycache__/
-*.h5
-*.keras
+*.pyc
+.vscode/
+
+# data and models stay out of Git (biometric data, large files)
 dataset/
 dataset.zip
+*.keras
+*.h5
+*.onnx
+history.db
+scans/

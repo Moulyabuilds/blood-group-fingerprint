@@ -1,0 +1,55 @@
+:root {
+  --bg: #f6f7f9; --card: #ffffff; --text: #1c1f26; --muted: #6a7280; --line: #e3e6ec;
+  --accent: #c0243b; --accent-ink: #ffffff; --bar: #e9ecf1; --warn-bg: #fff4e0; --warn-ink: #7a4b00;
+  --ok-bg: #e8f6ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14161a; --card: #1d2026; --text: #eceef2; --muted: #9aa3b2; --line: #2d323b;
+    --accent: #e0455a; --accent-ink: #14161a; --bar: #2a2f38; --warn-bg: #3a2c12; --warn-ink: #f3c677;
+    --ok-bg: #16301f;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+.top { background: var(--accent); color: var(--accent-ink); padding: 22px 0; }
+.top h1 { margin: 0; font-size: 1.6rem; }
+.top h1 span { font-weight: 400; opacity: .9; }
+.sub { margin: 4px 0 0; opacity: .85; font-size: .9rem; }
+main { padding-top: 18px; padding-bottom: 40px; }
+.notice { background: var(--warn-bg); color: var(--warn-ink); padding: 10px 14px; border-radius: 8px; margin: 0 0 16px; font-size: .92rem; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+.card h2 { margin: 0 0 12px; font-size: 1.05rem; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+.drop { border: 2px dashed var(--line); border-radius: 10px; min-height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; padding: 12px; color: var(--muted); }
+.drop:hover, .drop:focus, .drop.over { border-color: var(--accent); outline: none; }
+.drop img { max-width: 100%; max-height: 190px; border-radius: 6px; margin-bottom: 8px; background: #fff; }
+.consent { display: flex; gap: 8px; margin: 14px 0; font-size: .9rem; color: var(--muted); align-items: flex-start; }
+.consent input { margin-top: 4px; }
+.btn { width: 100%; background: var(--accent); color: var(--accent-ink); border: 0; padding: 12px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.link { background: none; border: 0; color: var(--muted); cursor: pointer; text-decoration: underline; font-size: .85rem; }
+.result { margin-top: 14px; }
+.big { display: flex; align-items: baseline; gap: 12px; }
+.big .group { font-size: 2.6rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.big .conf { color: var(--muted); }
+.bar { background: var(--bar); border-radius: 6px; margin: 6px 0; overflow: hidden; }
+.fill { background: var(--accent); color: var(--accent-ink); padding: 3px 8px; font-size: .85rem; white-space: nowrap; min-width: 110px; }
+.flag { background: var(--warn-bg); color: var(--warn-ink); padding: 8px 12px; border-radius: 8px; margin: 10px 0; font-size: .9rem; }
+.err { background: #fde8ea; color: #8a1424; padding: 8px 12px; border-radius: 8px; }
+.fresh { animation: flash 1.6s ease-out; }
+@keyframes flash { from { background: var(--ok-bg); } to { background: transparent; } }
+.meta { color: var(--muted); font-size: .8rem; margin-top: 6px; }
+.hint { color: var(--muted); font-size: .85rem; margin: 6px 0; }
+code { background: var(--bar); padding: 1px 5px; border-radius: 4px; font-size: .85em; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+td.empty { text-align: center; color: var(--muted); }
+.tag { font-size: .75rem; padding: 1px 7px; border-radius: 10px; background: var(--bar); }
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; margin-right: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }

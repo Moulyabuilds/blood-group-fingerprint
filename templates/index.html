@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blood Group from Fingerprint</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-low-conf="{{ low_conf }}">
+  <header class="top">
+    <div class="wrap">
+      <h1>Blood Group Detection <span>using Fingerprint</span></h1>
+      <p class="sub">Rajeev Institute of Technology, Hassan &middot; ECE mini project</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="notice">Experimental academic project. The link between fingerprints and blood group is
+      not scientifically established, so this is <strong>not a medical test</strong>.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Upload a fingerprint image</h2>
+        <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose a fingerprint image">
+          <img id="preview" alt="" hidden>
+          <p id="drop-text">Drag an image here or <u>click to choose</u><br><small>PNG, JPG or BMP, up to 5 MB</small></p>
+          <input id="file" type="file" accept="image/*" hidden>
+        </div>
+        <label class="consent">
+          <input id="consent" type="checkbox">
+          <span>I confirm this fingerprint belongs to me, or I have the owner's permission to use it.</span>
+        </label>
+        <button id="predict" class="btn" disabled>Predict blood group</button>
+        <div id="result" class="result" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>2. Live scanner result</h2>
+        <p class="hint" id="scanner-hint">Waiting for the fingerprint scanner. Start <code>scanner/bridge.py</code> and press the scan key.</p>
+        <div id="scanner-result" class="result" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="row">
+        <h2>Recent predictions</h2>
+        <button id="clear" class="link">Clear history</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Source</th><th>Prediction</th><th>Confidence</th><th>Runner-up</th></tr></thead>
+          <tbody id="history"><tr><td colspan="5" class="empty">No predictions yet.</td></tr></tbody>
+        </table>
+      </div>
+      <p class="hint">Only the result is stored. Fingerprint images are never saved.</p>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
